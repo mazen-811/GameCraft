@@ -51,7 +51,13 @@ bool MemoryBoard::is_win(const bgf::Player<char>& player) const {
 }
 
 bool MemoryBoard::is_draw(const bgf::Player<char>& player) const {
-    return n_moves == 9 && !is_win(player);
+    char other_player;
+    if (player.get_symbol() == 'O') {
+        other_player = 'X';
+    }else{
+        other_player = 'O';
+    }
+    return n_moves == 9 && !is_win_symbol(player.get_symbol()) && !is_win_symbol(other_player);
 }
 
 bool MemoryBoard::game_over() const {
